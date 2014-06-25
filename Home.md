@@ -33,7 +33,7 @@ MCMLBuilder builder = new MCMLBuilder(String);
 
 Then to send it to a player, you simply do:
 ```java
-builder.buildFancyMessage().sendTo(Player);
+builder.buildFancyMessage().send(Player);
 ```    
 
 `builder.buildFancyMessage()` returns an instance of Fanciful's FancyMessage class, so you can use methods from there if you want to.
