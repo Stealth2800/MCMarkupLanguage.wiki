@@ -42,28 +42,42 @@ builder.getFancyMessage().send(Player);
 ## MCML Syntax
 Color codes are identified by ampersands ('&' symbol) and a list of valid codes can be found [here](http://ess.khhq.net/mc/).
 
-- - - -
+In order to use an event, you must first group text using square brackets (`[]`). Then, simply add a hover event, click event, or both events immediately following it.
+
+### Hover Events
 
 You can include hover events by doing the following:    
-`Displayed text(txt:Text to show when hovered over)` - Show text when the mouse hovers over the displayed text.    
-`Displayed text(ach:Achievement name)` - Show achievement when the mouse hovers over the displayed text.    
-`Displayed text(itm:{REPLACEMENT KEY or JSON})` - Show item when the mouse hovers over the displayed text.    
+`[Displayed text];(txt:Text to show when hovered over);` - Show text when the mouse hovers over the displayed text.    
+`[Displayed text];(ach:Achievement name);` - Show achievement when the mouse hovers over the displayed text.    
+`[Displayed text];(itm:{REPLACEMENT KEY or JSON});` - Show item when the mouse hovers over the displayed text.    
 
 You can either use an item's JSON directly, or you can put an ItemStack into the `MCMLBuilder`'s replacement map to automatically convert it to JSON.
 ```java
 Map<String, Object> map = new HashMap<>();
 map.put("{REPLACEMENT KEY}", new ItemStack(Material.STONE));
 
-new MCMLBuilder("Displayed text(itm:{REPLACEMENT KEY})", map);
+new MCMLBuilder("[Displayed text];(itm:{REPLACEMENT KEY});", map);
 ```
+
+### Click Events
+
+You can also include click events by doing the following:    
+`Displayed text(cmd:/command to run);` - Run a command when the displayed text is clicked.    
+`Displayed text(url:http://urlToSuggest.com/);` - Suggest a URL when the displayed text is clicked.    
+`Displayed text(scmd:/command to suggest);` - Suggest a command when the displayed text is clicked.
+
+### Examples
+
+You can combine both click and hover events for a single group of text.
+
+* `[Visit our website!];(txt:Click to open our website in your browser);(url:http://google.com/);`
+
+The possibilities are endless!
+
+* `&aWelcome to the server! [&6Click here to read the rules];(cmd:/rules); &abefore you play. If you need help, just [&6run the help command!];(cmd:/help); &aWe hope you enjoy your stay!`
 
 - - - -
 
-You can also include click events by doing the following:    
-`Displayed text(cmd:/command to run)` - Run a command when the displayed text is clicked.    
-`Displayed text(url:http://urlToSuggest.com/)` - Suggest a URL when the displayed text is clicked.    
-`Displayed text(scmd:/command to suggest)` - Suggest a command when the displayed text is clicked.
-
 ## Questions?
 If you still have questions about MCML, feel free to contact me for more information.    
-Email me at `stealth2800@stealthyone.com` with the subject set to 'MCML help' or something easily identifiable.
+You can find various ways of contacting me via [my website](http://www.stealthyone.com/contact/).
