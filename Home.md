@@ -62,9 +62,9 @@ new MCMLBuilder("[Displayed text];(itm:{REPLACEMENT KEY});", map);
 ### Click Events
 
 You can also include click events by doing the following:    
-`Displayed text(cmd:/command to run);` - Run a command when the displayed text is clicked.    
-`Displayed text(url:http://urlToSuggest.com/);` - Suggest a URL when the displayed text is clicked.    
-`Displayed text(scmd:/command to suggest);` - Suggest a command when the displayed text is clicked.
+`[Displayed text];(cmd:/command to run);` - Run a command when the displayed text is clicked.    
+`[Displayed text];(url:http://urlToSuggest.com/);` - Suggest a URL when the displayed text is clicked.    
+`[Displayed text];(scmd:/command to suggest);` - Suggest a command when the displayed text is clicked.
 
 ### Examples
 
